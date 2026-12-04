@@ -11,8 +11,10 @@ const time = new Intl.DateTimeFormat('it-IT', {
   timeZone: 'Europe/Rome',
 });
 const tick = () => { clock.textContent = time.format(new Date()); };
-tick();
-setInterval(tick, 10000);
+if (clock) {
+  tick();
+  setInterval(tick, 10000);
+}
 
 // barra trasparente in cima alla pagina, piena appena si scorre
 const bar = document.querySelector('.bar');
@@ -45,7 +47,7 @@ if ('IntersectionObserver' in window) {
 
 // etichetta che segue il cursore sui progetti (solo mouse)
 const cursor = document.querySelector('.cursor');
-if (window.matchMedia('(pointer: fine)').matches) {
+if (cursor && window.matchMedia('(pointer: fine)').matches) {
   window.addEventListener('mousemove', (e) => {
     cursor.style.left = `${e.clientX}px`;
     cursor.style.top = `${e.clientY}px`;
@@ -61,7 +63,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
 
 // copia email
 const copy = document.querySelector('.copy');
-copy.addEventListener('click', async () => {
+copy?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copy.dataset.copy);
     copy.textContent = 'Copiato ✓';
@@ -74,3 +76,19 @@ copy.addEventListener('click', async () => {
     copy.classList.remove('done');
   }, 2000);
 });
+
+// banner cookie: la scelta resta salvata in questo browser
+const consent = document.querySelector('.consent');
+const CONSENT_KEY = 'gb-consent';
+const readConsent = () => {
+  try { return localStorage.getItem(CONSENT_KEY); } catch { return null; }
+};
+if (consent && !readConsent()) {
+  consent.hidden = false;
+  consent.querySelectorAll('[data-consent]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem(CONSENT_KEY, btn.dataset.consent); } catch {}
+      consent.hidden = true;
+    });
+  });
+}

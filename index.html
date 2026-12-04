@@ -39,6 +39,7 @@
         <span>Giulio</span>
         <span>Boscaro<span class="accent">.</span></span>
       </h1>
+      <p class="origin mono reveal">Classe 2000 · Treviso</p>
       <div class="hero-foot">
         <p class="bio reveal">
           Lavoro con le idee: le ascolto, do loro una direzione e le trasformo
@@ -69,7 +70,8 @@
         </span>
       </a>
 
-      <div class="clients reveal">
+      <!-- Nascosto per ora: togli "hidden" per mostrarlo -->
+      <div class="clients reveal" hidden>
         <p class="label mono">Alcuni dei progetti seguiti</p>
         <ul>
           <li>Veneta Cucine</li>
@@ -104,7 +106,7 @@
             <span class="num mono">02</span>
             <span class="p-name">RivenditoreAuto.com</span>
             <span class="p-desc">Piattaforma B2B per la rete di rivenditori del settore automotive. Con una piattaforma proprietaria e strumenti AI custom profila e segnala occasioni di acquisto di auto usate ad alto potenziale di margine.</span>
-            <span class="p-tag mono">B2B</span>
+            <span class="p-tag mono">Dal 2025</span>
             <span class="p-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -200,10 +202,25 @@
 
   <footer class="mono">
     <span>© <span id="year">2026</span> Giulio Boscaro</span>
-    <a href="#">Torna su ↑</a>
+    <span class="foot-links">
+      <a href="privacy.html">Privacy e cookie</a>
+      <a href="#">Torna su ↑</a>
+    </span>
   </footer>
 
   <div class="cursor mono" aria-hidden="true"></div>
+
+  <div class="consent" role="dialog" aria-live="polite" aria-label="Cookie" hidden>
+    <p>
+      Questo sito non usa cookie di profilazione né strumenti di tracciamento.
+      Usa solo strumenti tecnici e i font di Google.
+      <a href="privacy.html">Privacy e cookie policy</a>
+    </p>
+    <div class="consent-actions">
+      <button type="button" class="mono" data-consent="necessary">Solo necessari</button>
+      <button type="button" class="mono primary" data-consent="all">Accetta</button>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

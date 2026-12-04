@@ -77,6 +77,8 @@ a { color: inherit; text-decoration: none; }
 
 .bar.solid::before { opacity: 1; }
 
+.bar-simple { grid-template-columns: 1fr auto; }
+
 .mark { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
 
 .bar nav { display: flex; gap: 28px; font-size: 14px; }
@@ -164,6 +166,8 @@ h1 {
 }
 
 h1 > span { display: block; }
+
+.origin { margin: 20px 0 0; color: var(--muted); }
 
 .hero-foot {
   margin-top: 56px;
@@ -330,6 +334,8 @@ h1 > span { display: block; }
   border-bottom: 1px solid var(--line);
 }
 
+.clients[hidden] { display: none; }
+
 .clients ul {
   list-style: none;
   margin: 0;
@@ -478,6 +484,69 @@ footer {
 
 footer a:hover { color: var(--fg); }
 
+.foot-links { display: flex; gap: 24px; }
+
+/* banner cookie */
+.consent {
+  position: fixed;
+  left: var(--pad);
+  bottom: 20px;
+  z-index: 40;
+  max-width: 400px;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: consent-in .5s var(--ease);
+}
+
+.consent[hidden] { display: none; }
+
+.consent p { margin: 0; color: var(--muted); }
+
+.consent a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line);
+}
+
+.consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.consent button {
+  padding: 9px 14px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+
+.consent button:hover { border-color: var(--fg); }
+.consent button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.consent button.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+@keyframes consent-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* pagina privacy */
+.legal { max-width: 720px; padding: 140px 0 80px; }
+.legal h1 { font-size: clamp(44px, 8vw, 88px); }
+.legal h2 { margin: 48px 0 10px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.legal p, .legal li { color: var(--muted); }
+.legal strong { color: var(--fg); font-weight: 500; }
+.legal a { color: var(--fg); border-bottom: 1px solid var(--line); }
+.legal a:hover { border-color: var(--accent); }
+.legal .updated { margin-top: 20px; }
+
 /* etichetta che segue il cursore */
 .cursor {
   position: fixed;
@@ -550,6 +619,9 @@ footer a:hover { color: var(--fg); }
   .hero-photo img { object-position: 62% 15%; opacity: .75; }
 
   .clients ul { font-size: 16px; }
+
+  .consent { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  footer { flex-direction: column; }
 
   footer { gap: 16px; }
 }
