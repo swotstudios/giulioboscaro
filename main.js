@@ -14,6 +14,14 @@ const tick = () => { clock.textContent = time.format(new Date()); };
 tick();
 setInterval(tick, 10000);
 
+// barra trasparente in cima alla pagina, piena appena si scorre
+const bar = document.querySelector('.bar');
+const updateBar = () => {
+  bar.classList.toggle('solid', window.scrollY > 8);
+};
+updateBar();
+window.addEventListener('scroll', updateBar, { passive: true });
+
 // comparsa degli elementi allo scroll, sfalsata per gruppo
 const items = document.querySelectorAll('.reveal');
 items.forEach((el) => {
